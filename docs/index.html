@@ -2,32 +2,165 @@
 <html lang="hr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Albumi s vjenčanja</title>
-  <meta name="robots" content="noindex">
-  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141414">
+  <title>Album s vjenčanja: slike svih gostiju na jednom mjestu</title>
+  <meta name="description" content="Gosti skeniraju QR kod sa stola i dodaju svoje fotografije u zajednički album vašeg vjenčanja. Bez aplikacije i bez prijave.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="hr_HR">
+  <meta property="og:title" content="Vaše vjenčanje očima vaših gostiju.">
+  <meta property="og:description" content="Gosti skeniraju QR kod sa stola i dodaju svoje fotografije u zajednički album. Bez aplikacije i bez prijave.">
+  <meta property="og:image" content="https://vedranlugaric.github.io/album/img/og.jpg">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ruthie.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="landing.css">
   <script type="module" src="index.js"></script>
 </head>
 <body>
-  <main class="admin">
-    <h1>Albumi s vjenčanja</h1>
-    <form id="login" hidden>
-      <div id="email-field">
-        <label for="email">E-mail organizatora</label>
-        <input id="email" type="email" autocomplete="username">
+  <header id="header" class="bar dark">
+    <a class="logo" href="#top" aria-label="Album s vjenčanja, početak stranice">Album<span>s vjenčanja</span></a>
+    <button id="menu" class="menu" type="button" aria-label="Izbornik" aria-expanded="false" aria-controls="nav"></button>
+    <nav id="nav">
+      <a href="#kako-radi">Kako radi</a>
+      <a href="#kartica">Kartica</a>
+      <a href="#pitanja">Pitanja</a>
+      <a href="album.html#primjer" class="push">Ogledni album</a>
+      <a href="https://www.zlatkolugaric.com/kontakt" class="boxed">Zatražite album</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero dark bulge">
+      <picture>
+        <source media="(max-width: 700px)" srcset="img/hero-tall.webp">
+        <img src="img/hero.webp" width="2000" height="1200" alt="Svečani stol uz svijeće, a na njemu kartica s imenima Ana i Marko i QR kodom" fetchpriority="high">
+      </picture>
+      <div class="hero-text">
+        <h1>Vaše vjenčanje <br><em>očima</em> vaših <em>gostiju</em>.</h1>
+        <p>Gosti skeniraju QR kod sa stola i dodaju svoje fotografije u zajednički album. Bez aplikacije i bez prijave.</p>
+        <div class="cta">
+          <a class="button primary" href="https://www.zlatkolugaric.com/kontakt">Zatražite album</a>
+          <a class="button underlined" href="album.html#primjer">Probajte kao gost</a>
+        </div>
       </div>
-      <label for="password">Lozinka organizatora</label>
-      <input id="password" type="password" autocomplete="current-password" required>
-      <button class="primary">Prijava</button>
-    </form>
-    <form id="create" hidden>
-      <label for="title">Novi album</label>
-      <input id="title" type="text" maxlength="80" placeholder="Ana i Marko" required>
-      <button class="primary">Napravi album</button>
-    </form>
-    <p id="error" class="error" role="alert"></p>
-    <div id="albums"></div>
+    </section>
+
+    <section class="why wrap">
+      <figure class="print"><img src="img/lights2.jpg" width="960" height="1280" loading="lazy" alt="Pogled uz stol prema svijećama i svjetlima iznad njih"></figure>
+      <div class="copy">
+        <p class="eyebrow">Ono što ne vidite.</p>
+        <h2>Najljepši trenuci ostanu u <em>tuđim</em> mobitelima.</h2>
+        <p>Dok vi plešete, netko za stolom broj sedam snima baku kako pjeva. Netko drugi uhvati zagrljaj koji ni vi ni fotograf niste vidjeli.</p>
+        <p>Te slike poslije ostanu razbacane po grupama i porukama, a mnoge nikad ne stignu do vas.</p>
+        <p>U zajedničkom albumu skupljaju se same, još iste večeri, na jednom mjestu.</p>
+        <a class="button underlined" href="#kako-radi">Pogledajte kako radi</a>
+      </div>
+    </section>
+
+    <section class="dark bulge live">
+      <div class="scene">
+        <img src="img/lights.jpg" width="1600" height="1066" loading="lazy" alt="Dugi svečani stol u sumrak ispod nizova svjetala">
+        <h2>Fotograf hvata priču. <br>Gosti sve ono <em>između</em>.</h2>
+      </div>
+      <div class="wrap split">
+        <div class="copy">
+          <p class="eyebrow">Vaš album.</p>
+          <h2>Puni se <em>dok slavite</em>.</h2>
+          <dl class="facts">
+            <div><dt>Jedan gumb za goste.</dt><dd>Album se otvara u pregledniku mobitela. Nema aplikacije, računa ni lozinke.</dd></div>
+            <div><dt>Slike stižu tijekom večeri.</dt><dd>Nove fotografije pojavljuju se u albumu same, pa ih svi mogu listati već za stolom.</dd></div>
+            <div><dt>Svi odjednom.</dt><dd>Isprobano sa 100 istovremenih slanja slika.</dd></div>
+            <div><dt>Sve ostaje vama.</dt><dd>Nakon vjenčanja sve slike dobivate zajedno, u jednoj datoteci.</dd></div>
+          </dl>
+          <a class="button" href="album.html#primjer">Otvorite ogledni album</a>
+        </div>
+        <div id="phone" class="phone" aria-hidden="true">
+          <div class="phone-head"><p class="eyebrow both">Naše vjenčanje</p><strong>Ana <em>i</em> Marko</strong><span id="phone-count">12 slika</span></div>
+          <div class="phone-grid">
+            <img src="img/lights-s.webp" alt="" loading="lazy"><img src="img/cake-s.webp" alt="" loading="lazy"><img src="img/confetti-s.webp" alt="" loading="lazy">
+            <img src="img/disco-s.webp" alt="" loading="lazy"><img src="img/flutes-s.webp" alt="" loading="lazy"><img src="img/lights2-s.webp" alt="" loading="lazy">
+            <img src="img/cake2-s.webp" alt="" loading="lazy"><img src="img/candles-s.webp" alt="" loading="lazy"><img src="img/toast-s.webp" alt="" loading="lazy">
+            <img src="img/setting-s.webp" alt="" loading="lazy"><img src="img/bouquet-s.webp" alt="" loading="lazy"><img src="img/rings-s.webp" alt="" loading="lazy">
+          </div>
+          <div class="phone-bar"><span class="button primary">Dodaj slike</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kako-radi" class="wrap how">
+      <p class="eyebrow both">Kako radi.</p>
+      <h2>Od stola do albuma <br>u par <em>dodira</em>.</h2>
+      <ol class="steps">
+        <li><h3>Pošaljete nam imena i datum.</h3><p>Album i QR kod pripremamo mi. Vi ne morate ništa postavljati.</p></li>
+        <li><h3>Kartica dolazi na stolove.</h3><p>Dobivate karticu s vašim imenima, spremnu za tisak. Stavite je na svaki stol ili uz šank.</p></li>
+        <li><h3>Gosti skeniraju kod.</h3><p>Kamera mobitela otvori vaš album. Ništa se ne instalira i ništa se ne upisuje.</p></li>
+        <li><h3>Dodaju svoje slike.</h3><p>Odaberu jednu ili više fotografija. Ako veza zapne, slanje se samo ponavlja.</p></li>
+        <li><h3>Listate album zajedno.</h3><p>Još iste noći vidite večer iz kutova koje niste ni vidjeli.</p></li>
+        <li><h3>Sve slike su vaše.</h3><p>Nakon vjenčanja dobivate cijeli album odjednom, spreman za čuvanje.</p></li>
+      </ol>
+    </section>
+
+    <section id="kartica" class="wrap split card-section">
+      <div class="copy">
+        <p class="eyebrow">Kartica za stol.</p>
+        <h2>Upišite svoja <em>imena</em>.</h2>
+        <p>Ovako će izgledati kartica na vašim stolovima. QR kod na njoj stvarno radi: skenirajte ga drugim mobitelom ili dodirnite karticu i otvorit će se ogledni album.</p>
+        <form id="names">
+          <div><label for="first">Prvo ime</label><input id="first" type="text" value="Ana" maxlength="24" autocomplete="off"></div>
+          <div><label for="second">Drugo ime</label><input id="second" type="text" value="Marko" maxlength="24" autocomplete="off"></div>
+        </form>
+        <a class="button primary" href="https://www.zlatkolugaric.com/kontakt">Zatražite svoju karticu</a>
+      </div>
+      <a class="print" href="album.html#primjer" aria-label="Kartica za stol s vašim imenima i QR kodom, otvara ogledni album"><canvas id="card" width="874" height="1240"></canvas></a>
+    </section>
+
+    <section id="pitanja" class="dark bulge">
+      <div class="wrap questions">
+        <div class="copy">
+          <p class="eyebrow">Pitanja.</p>
+          <h2>Prije nego što <em>odlučite</em>.</h2>
+        </div>
+        <div>
+          <details open><summary>Što ako se neki gosti ne snalaze s mobitelom?</summary><p>Dovoljno je usmjeriti kameru na kod i dodirnuti Dodaj slike. Nema računa, lozinke ni instalacije.</p></details>
+          <details><summary>Tko može vidjeti naše slike?</summary><p>Oni koji imaju vaš QR kod ili poveznicu. Album nije javno objavljen i ne nudi se tražilicama.</p></details>
+          <details><summary>Što ako netko pošalje neprikladnu sliku?</summary><p>Organizator je može obrisati u svakom trenutku i ona nestaje iz albuma.</p></details>
+          <details><summary>Hoće li raditi kad svi šalju u isto vrijeme?</summary><p>Hoće. Album je isproban sa 100 istovremenih slanja slika.</p></details>
+          <details><summary>Zamjenjuje li album fotografa?</summary><p>Ne. Fotograf priča vašu priču, a gosti dodaju ono što se dogodilo za stolovima i na plesnom podiju dok je on bio uz vas.</p></details>
+          <details><summary>U kojoj kvaliteti ostaju slike?</summary><p>Do 2048 piksela po duljoj strani. To je dovoljno za svaki ekran i za manje ispise.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark last">
+      <img src="img/candles.jpg" width="1280" height="960" loading="lazy" alt="">
+      <div>
+        <h2>Jedna večer. <br>Stotinu <em>pogleda</em>.</h2>
+        <p>Pošaljite nam imena i datum, a mi ćemo pripremiti vaš album.</p>
+        <div class="cta">
+          <a class="button primary" href="https://www.zlatkolugaric.com/kontakt">Zatražite album</a>
+          <a class="button underlined" href="album.html#primjer">Probajte kao gost</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="dark">
+    <div class="wrap">
+      <div>
+        <a class="logo" href="#top">Album<span>s vjenčanja</span></a>
+        <p>Zajednički album vašeg vjenčanja. Gosti skeniraju kod, a slike ostaju vama.</p>
+      </div>
+      <nav aria-label="Navigacija">
+        <p class="eyebrow">Navigacija.</p>
+        <a href="#kako-radi">Kako radi</a><a href="#kartica">Kartica za stol</a><a href="#pitanja">Pitanja</a>
+      </nav>
+      <nav aria-label="Stranice">
+        <p class="eyebrow">Stranice.</p>
+        <a href="album.html#primjer">Ogledni album</a><a href="https://www.zlatkolugaric.com/kontakt">Kontakt</a><a href="organizator.html">Prijava organizatora</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

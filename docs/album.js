@@ -1,29 +1,34 @@
-import backend from './backend.js';
+import real from './backend.js';
+import * as demo from './backend-demo.js';
+import { plural, splitNames } from './text.js';
 
 const $ = (id) => document.getElementById(id);
 const albumId = location.hash.slice(1);
+const backend = albumId === 'primjer' ? demo : real;
+$('note').hidden = backend !== demo;
 addEventListener('hashchange', () => location.reload());
 const src = (id, size) => backend.photoUrl(albumId, id, size);
 let photos = [];
 let current = null;
-
-function plural(n) {
-  if (n % 10 === 1 && n % 100 !== 11) return `${n} slika`;
-  if ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100)) return `${n} slike`;
-  return `${n} slika`;
-}
+let title = null;
+const script = (text) => Object.assign(document.createElement('em'), { textContent: text });
 
 // --- Gallery ---
 
 async function refresh() {
   const album = await backend.getAlbum(albumId);
   if (!album) {
+    $('greeting').hidden = true;
     $('name').textContent = 'Album ne postoji';
     $('count').textContent = 'Provjerite poveznicu ili ponovno skenirajte QR kod.';
     return false;
   }
   photos = album.photos;
-  document.title = $('name').textContent = album.name;
+  if (title !== album.name) {
+    document.title = title = album.name;
+    const [first, link, second] = splitNames(album.name);
+    $('name').replaceChildren(first, ...(second ? [' ', script(link), ` ${second}`] : []));
+  }
   $('count').textContent = photos.length ? plural(photos.length) : '';
   $('empty').hidden = photos.length > 0;
   $('bar').hidden = false;
@@ -116,7 +121,7 @@ $('remove').onclick = async () => {
   try {
     await backend.deletePhoto(albumId, current);
   } catch {
-    return alert('Brisanje nije uspjelo. Prijavite se ponovno na početnoj stranici.');
+    return alert('Brisanje nije uspjelo. Prijavite se ponovno na stranici organizatora.');
   }
   close();
   await refresh();
@@ -192,7 +197,7 @@ function render() {
     return;
   }
   const ok = total - failed.length;
-  $('status').textContent = ok ? `Dodano: ${plural(ok)}. Hvala!` : '';
+  $('status').replaceChildren(...(ok ? [script('Hvala!'), ` Dodano: ${plural(ok)}.`] : []));
   if (!failed.length) return;
   const line = document.createElement('p');
   line.className = 'error';

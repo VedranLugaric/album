@@ -3,29 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f3f5f1">
+  <meta name="theme-color" content="#141414">
   <title>Album s vjenčanja</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="album.js"></script>
 </head>
-<body>
-  <header class="album-head">
+<body class="album">
+  <header class="album-head dark">
+    <p id="greeting" class="eyebrow both">Naše vjenčanje</p>
     <h1 id="name">Učitavanje…</h1>
     <p id="count" class="soft"></p>
+    <p id="note" class="note" hidden>Ovo je ogledni album. Slike koje dodate vidite samo vi. <a href="./">Natrag na početnu</a></p>
   </header>
   <main>
-    <p id="empty" class="empty soft" hidden>Album je još prazan. Dodajte prvu sliku.</p>
+    <div id="empty" class="empty" hidden>
+      <h2>Vaša slika može biti <em>prva</em>.</h2>
+      <p>Dodajte fotografiju s vjenčanja i vidjet će je svi gosti.</p>
+    </div>
     <div id="grid" class="grid"></div>
   </main>
-  <div id="bar" class="upload-bar" hidden>
+  <section id="bar" class="upload-bar" aria-label="Dodavanje slika" hidden>
     <progress id="progress" aria-label="Napredak slanja" hidden></progress>
     <div id="status" class="status" role="status" hidden></div>
     <input id="files" type="file" accept="image/*" multiple>
     <label for="files" class="button primary">Dodaj slike</label>
-  </div>
-  <dialog id="viewer" aria-label="Pregled slike">
+  </section>
+  <dialog id="viewer" class="dark" aria-label="Pregled slike">
     <div class="viewer-bar">
       <button id="close" type="button">Zatvori</button>
       <button id="remove" type="button" hidden>Obriši</button>

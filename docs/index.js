@@ -1,89 +1,44 @@
-import backend from './backend.js';
-import qrcode from './vendor/qrcode.js';
+import { drawCard } from './card.js';
+import { plural } from './text.js';
 
 const $ = (id) => document.getElementById(id);
 
-function qrCanvas(text) {
-  const qr = qrcode(0, 'M');
-  qr.addData(text);
-  qr.make();
-  const n = qr.getModuleCount();
-  const margin = 4;
-  const cell = Math.ceil(1200 / (n + 2 * margin));
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = cell * (n + 2 * margin);
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#000';
-  for (let y = 0; y < n; y++)
-    for (let x = 0; x < n; x++)
-      if (qr.isDark(y, x)) ctx.fillRect((x + margin) * cell, (y + margin) * cell, cell, cell);
-  return canvas;
-}
+// --- Header ---
 
-function link(text, href, props = {}) {
-  return Object.assign(document.createElement('a'), { textContent: text, href, className: 'button', ...props });
-}
+const onScroll = () => $('header').classList.toggle('scrolled', scrollY > 24);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
-function card({ id, name, count, url }) {
-  const page = `album.html#${id}`;
-  url ??= new URL(page, location.href).href;
-  const el = document.createElement('section');
-  el.className = 'card';
-  const title = Object.assign(document.createElement('h2'), { textContent: name });
-  const info = Object.assign(document.createElement('p'), { textContent: `Broj slika: ${count}`, className: 'soft' });
-  const qr = Object.assign(new Image(), { src: qrCanvas(url).toDataURL(), alt: `QR kod za album ${name}` });
-  const actions = document.createElement('div');
-  actions.className = 'actions';
-  actions.append(link('Otvori album', page), link('Preuzmi QR kod', qr.src, { download: `QR ${name}.png` }));
-  if (count) {
-    const label = 'Preuzmi sve slike';
-    const all = Object.assign(document.createElement('button'), { type: 'button', textContent: label });
-    all.onclick = async () => {
-      all.disabled = true;
-      $('error').textContent = '';
-      try {
-        await backend.downloadAll(id, name, (text) => (all.textContent = `Preuzimam ${text}`));
-      } catch (err) {
-        $('error').textContent = err.message;
-      }
-      all.disabled = false;
-      all.textContent = label;
-    };
-    actions.append(all);
-  }
-  el.append(title, info, qr, link(url, url, { className: 'link' }), actions);
-  return el;
+function openMenu(open) {
+  $('header').classList.toggle('open', open);
+  $('menu').setAttribute('aria-expanded', open);
 }
+$('menu').onclick = () => openMenu(!$('header').classList.contains('open'));
+$('nav').addEventListener('click', (e) => { if (e.target.closest('a')) openMenu(false); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') openMenu(false); });
 
-async function load() {
-  try {
-    const albums = await backend.listAlbums();
-    $('login').hidden = true;
-    $('create').hidden = false;
-    $('albums').replaceChildren(...albums.map(card));
-  } catch (err) {
-    if (err.status === 401) $('login').hidden = false;
-    else $('error').textContent = err.status ? err.message : 'Nema veze sa serverom.';
-  }
-}
+// --- The card follows what the couple types ---
 
-function onSubmit(form, action) {
-  $(form).addEventListener('submit', async (e) => {
-    e.preventDefault();
-    $('error').textContent = '';
-    try {
-      await action();
-      e.target.reset();
-      await load();
-    } catch (err) {
-      $('error').textContent = err.status ? err.message : 'Nema veze sa serverom.';
-    }
-  });
+const url = new URL('album.html#primjer', location.href).href;
+function draw() {
+  const names = [$('first').value, $('second').value].map((s) => s.trim()).filter(Boolean);
+  drawCard($('card'), { name: names.join(' i ') || 'Ana i Marko', url, scale: 0.5 });
 }
-onSubmit('login', () => backend.login($('email').value, $('password').value));
-onSubmit('create', () => backend.createAlbum($('title').value));
-$('email-field').hidden = !backend.loginNeedsEmail;
-$('email').required = backend.loginNeedsEmail;
-load();
+$('names').addEventListener('input', draw);
+$('names').addEventListener('submit', (e) => e.preventDefault());
+draw();
+
+// --- The album on the phone fills up once it is on screen ---
+
+const tiles = [...document.querySelectorAll('.phone-grid img')].reverse(); // the oldest photo is last
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  for (const img of tiles) img.classList.add('waiting');
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    observer.disconnect();
+    tiles.forEach((img, i) => setTimeout(() => {
+      img.classList.remove('waiting');
+      $('phone-count').textContent = plural(i + 1);
+    }, 400 + i * 450));
+  }, { threshold: 0.35 }).observe($('phone'));
+}

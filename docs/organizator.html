@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <title>Organizator: albumi s vjenčanja</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="organizator.js"></script>
+</head>
+<body class="organizer">
+  <header class="dark">
+    <a class="logo" href="./">Album<span>s vjenčanja</span></a>
+    <a class="button underlined" href="album.html#primjer">Ogledni album</a>
+  </header>
+  <main>
+    <p class="eyebrow">Organizator.</p>
+    <h1>Vaši <em>albumi</em>.</h1>
+    <p id="error" class="error" role="alert"></p>
+    <form id="login" hidden>
+      <div id="email-field">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" autocomplete="username">
+      </div>
+      <label for="password">Lozinka</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button class="primary">Prijava</button>
+    </form>
+    <form id="create" hidden>
+      <label for="title">Imena mladenaca</label>
+      <input id="title" type="text" maxlength="80" placeholder="Ana i Marko" required>
+      <button class="primary">Napravi album</button>
+    </form>
+    <div id="albums"></div>
+  </main>
+</body>
+</html>

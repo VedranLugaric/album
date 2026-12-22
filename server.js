@@ -112,11 +112,11 @@ async function publicUrl(req) {
 
 const app = express();
 app.disable('x-powered-by');
-app.use((_req, res, next) => {
+app.use((req, res, next) => {
   res.set({
     'Content-Security-Policy': "default-src 'self'; img-src 'self' blob: data:; frame-ancestors 'none'",
     'X-Content-Type-Options': 'nosniff',
-    'X-Robots-Tag': 'noindex',
+    ...(req.path !== '/' && { 'X-Robots-Tag': 'noindex' }), // only the landing page is for search engines
     'Referrer-Policy': 'no-referrer',
   });
   next();

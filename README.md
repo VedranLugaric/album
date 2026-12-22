@@ -29,7 +29,15 @@ Aplikacija radi na dva načina, s istim sučeljem (`docs`):
 2. Settings > Pages > Deploy from a branch > `main`, mapa `/docs`.
 3. Nakon minute-dvije aplikacija je na `https://KORISNIK.github.io/album/`.
 
-Prijavite se, napravite album i preuzmite QR kod. Ne mijenjajte ime repozitorija nakon isprinta, jer je adresa u QR kodu.
+**Stranice**
+
+- `/` je naslovnica za mladence. Gumbi "Zatražite album" vode na https://www.zlatkolugaric.com/kontakt; adresa se mijenja
+  u `docs/index.html`.
+- `/album.html#primjer` je ogledni album. Slike koje posjetitelj doda ostaju samo na njegovom uređaju.
+- `/organizator.html` je prijava organizatora (poveznica je i u podnožju naslovnice). Ondje napravite album i preuzmite
+  karticu za tisak (A5) ili samo QR kod.
+
+Ne mijenjajte ime repozitorija nakon isprinta, jer je adresa u QR kodu.
 
 **Prije i nakon vjenčanja**
 
@@ -43,7 +51,7 @@ Prijavite se, napravite album i preuzmite QR kod. Ne mijenjajte ime repozitorija
 
 ## Vlastiti server
 
-Na svom računalu: `npm install`, zatim `npm start` i http://localhost:3000. Lozinka je u `data/admin-password.txt`.
+Na svom računalu: `npm install`, zatim `npm start` i http://localhost:3000/organizator.html. Lozinka je u `data/admin-password.txt`.
 
 Na pravom serveru (Docker, domena, otvoreni portovi 80 i 443): kopirajte `.env.example` u `.env`, popunite ga i
 pokrenite `docker compose up -d --build`. HTTPS se postavlja sam. Podaci su u mapi `data`.
