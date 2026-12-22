@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Albumi s vjenčanja</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="index.js"></script>
+</head>
+<body>
+  <main class="admin">
+    <h1>Albumi s vjenčanja</h1>
+    <form id="login" hidden>
+      <div id="email-field">
+        <label for="email">E-mail organizatora</label>
+        <input id="email" type="email" autocomplete="username">
+      </div>
+      <label for="password">Lozinka organizatora</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button class="primary">Prijava</button>
+    </form>
+    <form id="create" hidden>
+      <label for="title">Novi album</label>
+      <input id="title" type="text" maxlength="80" placeholder="Ana i Marko" required>
+      <button class="primary">Napravi album</button>
+    </form>
+    <p id="error" class="error" role="alert"></p>
+    <div id="albums"></div>
+  </main>
+</body>
+</html>
