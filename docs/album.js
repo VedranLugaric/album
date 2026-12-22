@@ -54,13 +54,14 @@ async function refresh() {
 async function poll() {
   let exists = true;
   try {
-    if (!document.hidden) exists = await refresh();
+    if (!document.hidden || $('bar').hidden) exists = await refresh();
   } catch {
     if ($('bar').hidden) $('name').textContent = 'Nema veze, pokušavam ponovno…';
   }
   if (exists) setTimeout(poll, 15000 + Math.random() * 10000); // spread out so guests don't all ask at once
 }
 poll();
+addEventListener('visibilitychange', () => { if (!document.hidden) refresh().catch(() => {}); });
 
 // --- Viewer ---
 
