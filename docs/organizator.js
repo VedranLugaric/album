@@ -84,6 +84,8 @@ async function load() {
     $('albums').replaceChildren(...albums.map(item));
   } catch (err) {
     if (err.status === 401) $('login').hidden = false;
+    // GitHub Pages without a database: albums are made in version 2.
+    else if (err.status === 404) location.replace('https://vedranlugaric.github.io/web-album-v2/');
     else $('error').textContent = err.status ? err.message : 'Nema veze sa serverom.';
   }
 }

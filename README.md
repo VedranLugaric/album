@@ -2,6 +2,9 @@
 
 Gosti skeniraju QR kod i dodaju slike u album, bez prijave i instalacije.
 
+Objavljena stranica nije spojena na bazu: na njoj rade naslovnica i ogledni album. Pravi albumi su u drugoj verziji,
+https://vedranlugaric.github.io/web-album-v2/.
+
 Aplikacija radi na dva načina, s istim sučeljem (`docs`):
 
 | | Supabase + GitHub Pages | Vlastiti server |
@@ -34,8 +37,8 @@ Aplikacija radi na dva načina, s istim sučeljem (`docs`):
 - `/` je naslovnica za mladence. Gumbi "Zatražite album" vode na https://www.zlatkolugaric.com/kontakt; adresa se mijenja
   u `docs/index.html`.
 - `/album.html#primjer` je ogledni album. Slike koje posjetitelj doda ostaju samo na njegovom uređaju.
-- `/organizator.html` je prijava organizatora (poveznica je i u podnožju naslovnice). Ondje napravite album i preuzmite
-  karticu za tisak (A5) ili samo QR kod.
+- `/organizator.html` je prijava organizatora. Ondje napravite album i preuzmite karticu za tisak (A5) ili samo QR kod.
+  Bez baze i bez vlastitog servera vodi na drugu verziju, kao i poveznica u podnožju naslovnice.
 
 Ne mijenjajte ime repozitorija nakon isprinta, jer je adresa u QR kodu.
 
